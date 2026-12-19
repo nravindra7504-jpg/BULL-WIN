@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAVI - BULL WIN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050510;color:white;
+ font-family:Arial;text-align:center;overflow:hidden
+}
+#intro{
+ height:100vh;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#29101c,#050510 65%);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column
+}
+.arena{
+ position:absolute;bottom:0;width:100%;height:35%;
+ background:linear-gradient(#191919,#030303);
+ transform:perspective(300px) rotateX(15deg);
+ border-top:3px solid #ffb52c;
+}
+.bulls{
+ width:100%;display:flex;justify-content:space-around;
+ position:relative;z-index:2;font-size:85px;
+ margin-bottom:30px
+}
+.bull{
+ filter:drop-shadow(0 0 15px #ff3b20);
+ animation:charge 3s infinite alternate ease-in-out
+}
+.bull:last-child{
+ filter:drop-shadow(0 0 15px #19baff);
+ transform:scaleX(-1);
+ animation:charge2 3s infinite alternate ease-in-out
+}
+@keyframes charge{
+ from{transform:translateX(-30px)}
+ to{transform:translateX(75px)}
+}
+@keyframes charge2{
+ from{transform:scaleX(-1) translateX(-30px)}
+ to{transform:scaleX(-1) translateX(75px)}
+}
+h1{
+ position:relative;z-index:3;
+ font-size:clamp(55px,16vw,100px);
+ margin:0;color:#ffcf45;
+ text-shadow:0 0 10px #ff7b00,0 0 35px #ffae00;
+ letter-spacing:10px;
+ animation:reveal 3s infinite;
+}
+@keyframes reveal{
+ 0%,35%{opacity:0;transform:scale(.3)}
+ 65%,100%{opacity:1;transform:scale(1)}
+}
+.subtitle{
+ position:relative;z-index:3;
+ color:#fff;font-size:19px;letter-spacing:7px;
+ margin-top:12px
+}
+#home{display:none;padding:25px}
+button{
+ background:linear-gradient(90deg,#ffb300,#ff4200);
+ border:0;border-radius:30px;padding:15px 35px;
+ font-size:19px;font-weight:bold;color:#fff;
+ margin:12px;cursor:pointer
+}
+.card{
+ margin:25px auto;padding:20px;
+ max-width:350px;background:#171326;
+ border:1px solid #ffb52c;border-radius:18px
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <div class="bulls">
+  <div class="bull">🐂</div>
+  <div class="bull">🐂</div>
+ </div>
+ <h1>RAVI</h1>
+ <div class="subtitle">BULL WIN</div>
+ <div class="arena"></div>
+</div>
+
+<div id="home">
+ <h1>BULL WIN</h1>
+ <h2>WELCOME RAVI</h2>
+ <div class="card">
+  <h2>🏆 PLAYER RAVI</h2>
+  <p>🪙 COINS: 500</p>
+  <p>🌎 LEVEL 1</p>
+  <button onclick="play()">START GAME</button>
+ </div>
+</div>
+
+<div id="play" style="display:none;padding:30px">
+ <h1>RAVI</h1>
+ <h2>LEVEL 1</h2>
+ <div class="card">
+  <div style="font-size:85px">🏎️</div>
+  <p>GAME STARTED!</p>
+  <button onclick="back()">HOME</button>
+ </div>
+</div>
+
+<script>
+setTimeout(()=>{
+ document.getElementById('intro').style.display='none';
+ document.getElementById('home').style.display='block';
+},7000);
+
+function play(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('play').style.display='block';
+}
+function back(){
+ document.getElementById('play').style.display='none';
+ document.getElementById('home').style.display='block';
+}
+</script>
+</body>
+</html>
