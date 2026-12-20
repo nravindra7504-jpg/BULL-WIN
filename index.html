@@ -115,7 +115,7 @@ document.getElementById("game").style.background =
  joy.style.display="none";
 }
 
-function playCoinSound(){
+if(score>=0) playCoinSound();{
  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
 
