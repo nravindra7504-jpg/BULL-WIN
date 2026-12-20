@@ -80,7 +80,7 @@ const stick=document.getElementById("stick");
 
 function startGame(){
  score=0;x=50;y=50;playing=true;last=0;
-  last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  document.getElementById("score").innerText="🪙 COINS: 0 / 100";
  document.getElementById("message").innerText="COLLECT THE COINS!";
  document.getElementById("start").style.display="none";
