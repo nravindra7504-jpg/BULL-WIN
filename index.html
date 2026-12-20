@@ -98,6 +98,7 @@ bull.style.transform = (Math.abs(joyX)+Math.abs(joyY)>0.1)
  document.querySelectorAll(".coin").forEach(c=>{
   if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
    c.remove();score++;
+if(score>=0) playCoinSound();
 playCoinSound();
    document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
    if(score>=100)win();
@@ -115,7 +116,7 @@ document.getElementById("game").style.background =
  joy.style.display="none";
 }
 
-if(score>=0) playCoinSound();{
+function playCoinSound(){
  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
 
