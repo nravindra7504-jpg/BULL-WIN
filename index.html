@@ -121,7 +121,8 @@ function stopStick(){
 joy.addEventListener("pointerup",stopStick);
 joy.addEventListener("pointercancel",stopStick);
 
-function loop(t){
+const dust = document.getElementById("dust");
+  function loop(t){
  if(!playing)return;
  let dt=last?Math.min((t-last)/16.67,2):1;
  last=t;
