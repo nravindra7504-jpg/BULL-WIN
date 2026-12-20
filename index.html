@@ -1,2 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAVI BULL WIN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10151d;color:white;
+ font-family:Arial;text-align:center;overflow:hidden;
+}
+h1{color:gold;font-size:32px;text-shadow:0 0 15px orange}
+#score{font-size:21px;margin:10px}
+button{
+ padding:12px 20px;border:0;border-radius:12px;
+ background:gold;color:#171717;font-size:17px;font-weight:bold;
+ margin:6px;
+}
+#game{
+ display:none;position:relative;margin:10px auto;
+ width:94vw;height:65vh;max-height:520px;
+ background:linear-gradient(#287d9d,#4b9b48 55%,#24532b);
+ border:4px solid gold;border-radius:15px;overflow:hidden;
+}
+#bull{
+ position:absolute;font-size:55px;left:45%;top:45%;
+}
+.coin{
+ position:absolute;font-size:27px;
+}
+#controls{display:none;justify-content:center;gap:40px;margin-top:10px}
+.pad{
+ width:65px;height:65px;border-radius:50%;
+ background:#444;color:white;font-size:25px;
+}
+#message{font-size:23px;color:gold;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>🐂 RAVI BULL WIN 🐂</h1>
 <div id="score">🪙 COINS: 0 / 100</div>
 <button onclick="toggleMusic()">🎵 MUSIC ON / OFF</button>
+<br>
+<button id="start" onclick="startGame()">START GAME</button>
+<div id="message">LEVEL 1: COLLECT 100 COINS</div>
+
+<div id="game">
+ <div id="bull">🐂</div>
+</div>
+
+<div id="controls">
+ <button class="pad" ontouchstart="move(-1,0)" onmousedown="move(-1,0)">⬅️</button>
+ <button class="pad" ontouchstart="move(0,-1)" onmousedown="move(0,-1)">⬆️</button>
+ <button class="pad" ontouchstart="move(0,1)" onmousedown="move(0,1)">⬇️</button>
+ <button class="pad" ontouchstart="move(1,0)" onmousedown="move(1,0)">➡️</button>
+</div>
+
+<script>
+let coins=0,x=45,y=45,playing=false;
+let audio=null,music=false,timer=null;
+const game=document.getElementById("game");
+const bull=document.getElementById("bull");
+
+function startGame(){
+ coins=0;x=45;y=45;playing=true;
+ document.getElementById("score").innerText="🪙 COINS: 0 / 100";
+ document.getElementById("message").innerText="COLLECT THE COINS!";
+ document.getElementById("start").style.display="none";
+ game.style.display="block";
+ document.getElementById("controls").style.display="flex";
+ bull.style.left=x+"%";bull.style.top=y+"%";
+ document.querySelectorAll(".coin").forEach(c=>c.remove());
+ for(let i=0;i<100;i++){
+  let c=document.createElement("div");
+  c.className="coin";c.innerText="🪙";
+  c.style.left=(5+Math.random()*88)+"%";
+  c.style.top=(5+Math.random()*85)+"%";
+  game.appendChild(c);
+ }
+}
+
+function move(dx,dy){
+ if(!playing)return;
+ x=Math.max(0,Math.min(88,x+dx*3));
+ y=Math.max(0,Math.min(85,y+dy*3));
+ bull.style.left=x+"%";bull.style.top=y+"%";
+ document.querySelectorAll(".coin").forEach(c=>{
+  let bx=bull.offsetLeft,by=bull.offsetTop;
+  let cx=c.offsetLeft,cy=c.offsetTop;
+  if(Math.abs(bx-cx)<45 && Math.abs(by-cy)<45){
+   c.remove();coins++;
+   document.getElementById("score").innerText="🪙 COINS: "+coins+" / 100";
+   if(coins>=100)win();
+  }
+ });
+}
+
+function win(){
+ playing=false;
+ document.getElementById("message").innerText="🏆 LEVEL 1 WIN! 🏆";
+ document.getElementById("start").innerText="PLAY AGAIN";
+ document.getElementById("start").style.display="inline-block";
+ document.getElementById("controls").style.display="none";
+}
+
+function toggleMusic(){
+ if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+ if(music){music=false;clearInterval(timer);return;}
+ music=true;audio.resume();
+ const notes=[523,659,784,659,587,784,880,784,523,587,659,784,659,587,523,440];
+ let i=0;
+ timer=setInterval(()=>{
+  if(!music)return;
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.type="sine";o.frequency.value=notes[i++%notes.length];
+  g.gain.value=0.045;o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+0.25);
+ },300);
+}
+</script>
+</body>
+</html>
