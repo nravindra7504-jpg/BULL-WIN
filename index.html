@@ -90,6 +90,10 @@ function loop(t){
  x=Math.max(3,Math.min(97,x+joyX*0.75*dt));
  y=Math.max(5,Math.min(95,y+joyY*0.75*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
+ 
+bull.style.transform = (Math.abs(joyX)+Math.abs(joyY)>0.1)
+ ? "translate(-50%,-50%) scale(1.12) rotate(-3deg)"
+ : "translate(-50%,-50%) scale(1) rotate(0deg)";
  const bx=bull.offsetLeft,by=bull.offsetTop;
  document.querySelectorAll(".coin").forEach(c=>{
   if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
@@ -101,6 +105,8 @@ function loop(t){
  if(playing)raf=requestAnimationFrame(loop);
 }
 function win(){
+document.getElementById("game").style.background =
+"radial-gradient(circle, #ffd700, #ff7a00, #24532b)";
  playing=false;cancelAnimationFrame(raf);stopStick();
  document.getElementById("message").innerText="🏆 LEVEL 1 WIN! 🏆";
  document.getElementById("start").innerText="PLAY AGAIN";
