@@ -98,6 +98,7 @@ bull.style.transform = (Math.abs(joyX)+Math.abs(joyY)>0.1)
  document.querySelectorAll(".coin").forEach(c=>{
   if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
    c.remove();score++;
+playCoinSound();
    document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
    if(score>=100)win();
   }
@@ -113,6 +114,20 @@ document.getElementById("game").style.background =
  document.getElementById("start").style.display="inline-block";
  joy.style.display="none";
 }
+function playCoinSound(){
+ if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+ audio.resume();
+ let o=audio.createOscillator();
+ let g=audio.createGain();
+ o.type="sine";
+ o.frequency.value=880;
+ g.gain.value=0.08;
+ o.connect(g);
+ g.connect(audio.destination);
+ o.start();
+ o.stop(audio.currentTime+0.12);
+}
+ 
 function toggleMusic(){
  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
  if(music){music=false;clearInterval(musicTimer);return;}
