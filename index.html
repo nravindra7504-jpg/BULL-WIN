@@ -4,14 +4,13 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>RAVI BULL WIN</title>
-#bull {
-  filter: drop-shadow(0 5px 8px orange);
-}
-
+#bull {filter: drop-shadow(0 0 20px gold);
+-webkit-filter: drop-shadow(0 0 20px gold);}
 #bull.running {
-  filter: drop-shadow(0 0 15px gold);}
-#bull.running::after {
-  content: "💨";}
+  animation: bullRun 0.25s infinite;
+  filter: drop-shadow(0 0 20px gold);
+  -webkit-filter: drop-shadow(0 0 20px gold);
+}
   <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10151d;color:white;text-align:center;font-family:Arial;overflow:hidden;touch-action:none}
