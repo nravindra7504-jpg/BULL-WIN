@@ -114,19 +114,27 @@ document.getElementById("game").style.background =
  document.getElementById("start").style.display="inline-block";
  joy.style.display="none";
 }
+
 function playCoinSound(){
  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
+
  let o=audio.createOscillator();
  let g=audio.createGain();
- o.type="sine";
- o.frequency.value=880;
- g.gain.value=0.08;
+
+ o.type="triangle";
+ o.frequency.setValueAtTime(900,audio.currentTime);
+ o.frequency.exponentialRampToValueAtTime(1400,audio.currentTime+0.12);
+
+ g.gain.setValueAtTime(0.12,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.2);
+
  o.connect(g);
  g.connect(audio.destination);
  o.start();
- o.stop(audio.currentTime+0.12);
+ o.stop(audio.currentTime+0.2);
 }
+ 
  
 function toggleMusic(){
  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
