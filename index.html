@@ -16,6 +16,15 @@ button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight
 #joyArea{display: black;position:absolute;left:12px;bottom:12px;width:130px;height:130px;border-radius:50%;background:#ffffff35;border:3px solid white;touch-action:none}
 #stick{position:absolute;width:54px;height:54px;left:35px;top:35px;border-radius:50%;background:gold;border:3px solid white;pointer-events:none}
 #message{color:gold;font-size:20px;margin:10px}
+
+@keyframes bullRun {
+  0% { transform:translate(-50%,-50%) scale(1); }
+  50% { transform:translate(-50%,-50%) scale(1.15); }
+  100% { transform:translate(-50%,-50%) scale(1); }
+}
+#bull.running {
+  animation:bullRun 0.25s infinite;
+}
 </style>
 </head>
 <body>
@@ -90,6 +99,8 @@ function loop(t){
  x=Math.max(3,Math.min(97,x+joyX*2*dt));
 y=Math.max(5,Math.min(95,y+joyY*2*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
+ bull.classList.toggle("running",
+Math.abs(joyX)+Math.abs(joyY)>0.1);
  
 bull.style.transform = (Math.abs(joyX)+Math.abs(joyY)>0.1)
  ? "translate(-50%,-50%) scale(1.12) rotate(-3deg)"
