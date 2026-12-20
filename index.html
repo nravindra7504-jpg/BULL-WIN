@@ -1,120 +1,123 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>RAVI BULL WIN</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#10151d;color:white;
- font-family:Arial;text-align:center;overflow:hidden;
-}
-h1{color:gold;font-size:32px;text-shadow:0 0 15px orange}
-#score{font-size:21px;margin:10px}
-button{
- padding:12px 20px;border:0;border-radius:12px;
- background:gold;color:#171717;font-size:17px;font-weight:bold;
- margin:6px;
-}
-#game{
- display:none;position:relative;margin:10px auto;
- width:94vw;height:65vh;max-height:520px;
- background:linear-gradient(#287d9d,#4b9b48 55%,#24532b);
- border:4px solid gold;border-radius:15px;overflow:hidden;
-}
-#bull{
- position:absolute;font-size:55px;left:45%;top:45%;
-}
-.coin{
- position:absolute;font-size:27px;
-}
-#controls{display:none;justify-content:center;gap:40px;margin-top:10px}
-.pad{
- width:65px;height:65px;border-radius:50%;
- background:#444;color:white;font-size:25px;
-}
-#message{font-size:23px;color:gold;font-weight:bold}
+body{margin:0;background:#10151d;color:white;text-align:center;font-family:Arial;overflow:hidden;touch-action:none}
+h1{color:gold;text-shadow:0 0 15px orange;margin:12px 0}
+button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight:bold;font-size:17px}
+#score{font-size:22px;margin:10px}
+#game{display:none;position:relative;width:95vw;height:65vh;margin:8px auto;background:linear-gradient(#2384a3,#6bbd57 55%,#24532b);border:4px solid gold;border-radius:15px;overflow:hidden;touch-action:none}
+#bull{position:absolute;font-size:52px;left:45%;top:45%;transform:translate(-50%,-50%);z-index:2}
+.coin{position:absolute;font-size:25px;transform:translate(-50%,-50%)}
+#joyArea{display:none;position:absolute;left:12px;bottom:12px;width:130px;height:130px;border-radius:50%;background:#ffffff35;border:3px solid white;touch-action:none}
+#stick{position:absolute;width:54px;height:54px;left:35px;top:35px;border-radius:50%;background:gold;border:3px solid white;pointer-events:none}
+#message{color:gold;font-size:20px;margin:10px}
 </style>
 </head>
 <body>
-
 <h1>🐂 RAVI BULL WIN 🐂</h1>
 <div id="score">🪙 COINS: 0 / 100</div>
 <button onclick="toggleMusic()">🎵 MUSIC ON / OFF</button>
-<br>
+<br><br>
 <button id="start" onclick="startGame()">START GAME</button>
 <div id="message">LEVEL 1: COLLECT 100 COINS</div>
 
 <div id="game">
  <div id="bull">🐂</div>
-</div>
-
-<div id="controls">
- <button class="pad" ontouchstart="move(-1,0)" onmousedown="move(-1,0)">⬅️</button>
- <button class="pad" ontouchstart="move(0,-1)" onmousedown="move(0,-1)">⬆️</button>
- <button class="pad" ontouchstart="move(0,1)" onmousedown="move(0,1)">⬇️</button>
- <button class="pad" ontouchstart="move(1,0)" onmousedown="move(1,0)">➡️</button>
+ <div id="joyArea"><div id="stick"></div></div>
 </div>
 
 <script>
-let coins=0,x=45,y=45,playing=false;
-let audio=null,music=false,timer=null;
+let score=0,x=50,y=50,playing=false;
+let joyX=0,joyY=0,joyActive=false;
+let last=0,raf=0;
+let audio=null,music=false,musicTimer=null;
 const game=document.getElementById("game");
 const bull=document.getElementById("bull");
+const joy=document.getElementById("joyArea");
+const stick=document.getElementById("stick");
 
 function startGame(){
- coins=0;x=45;y=45;playing=true;
+ score=0;x=50;y=50;playing=true;
  document.getElementById("score").innerText="🪙 COINS: 0 / 100";
  document.getElementById("message").innerText="COLLECT THE COINS!";
  document.getElementById("start").style.display="none";
- game.style.display="block";
- document.getElementById("controls").style.display="flex";
+ game.style.display="block";joy.style.display="block";
  bull.style.left=x+"%";bull.style.top=y+"%";
  document.querySelectorAll(".coin").forEach(c=>c.remove());
  for(let i=0;i<100;i++){
   let c=document.createElement("div");
   c.className="coin";c.innerText="🪙";
-  c.style.left=(5+Math.random()*88)+"%";
-  c.style.top=(5+Math.random()*85)+"%";
+  c.style.left=(5+Math.random()*90)+"%";
+  c.style.top=(5+Math.random()*90)+"%";
   game.appendChild(c);
  }
+ last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 
-function move(dx,dy){
+joy.addEventListener("pointerdown",e=>{
  if(!playing)return;
- x=Math.max(0,Math.min(88,x+dx*3));
- y=Math.max(0,Math.min(85,y+dy*3));
+ joyActive=true;joy.setPointerCapture(e.pointerId);moveStick(e);
+});
+joy.addEventListener("pointermove",e=>{
+ if(joyActive)moveStick(e);
+});
+function moveStick(e){
+ let r=joy.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ let max=43,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max;}
+ joyX=dx/max;joyY=dy/max;
+ stick.style.left=(35+dx)+"px";
+ stick.style.top=(35+dy)+"px";
+}
+function stopStick(){
+ joyActive=false;joyX=0;joyY=0;
+ stick.style.left="35px";stick.style.top="35px";
+}
+joy.addEventListener("pointerup",stopStick);
+joy.addEventListener("pointercancel",stopStick);
+
+function loop(t){
+ if(!playing)return;
+ let dt=last?Math.min((t-last)/16.67,2):1;
+ last=t;
+ x=Math.max(3,Math.min(97,x+joyX*0.75*dt));
+ y=Math.max(5,Math.min(95,y+joyY*0.75*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
+ const bx=bull.offsetLeft,by=bull.offsetTop;
  document.querySelectorAll(".coin").forEach(c=>{
-  let bx=bull.offsetLeft,by=bull.offsetTop;
-  let cx=c.offsetLeft,cy=c.offsetTop;
-  if(Math.abs(bx-cx)<45 && Math.abs(by-cy)<45){
-   c.remove();coins++;
-   document.getElementById("score").innerText="🪙 COINS: "+coins+" / 100";
-   if(coins>=100)win();
+  if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
+   c.remove();score++;
+   document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
+   if(score>=100)win();
   }
  });
+ if(playing)raf=requestAnimationFrame(loop);
 }
-
 function win(){
- playing=false;
+ playing=false;cancelAnimationFrame(raf);stopStick();
  document.getElementById("message").innerText="🏆 LEVEL 1 WIN! 🏆";
  document.getElementById("start").innerText="PLAY AGAIN";
  document.getElementById("start").style.display="inline-block";
- document.getElementById("controls").style.display="none";
+ joy.style.display="none";
 }
-
 function toggleMusic(){
- if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
- if(music){music=false;clearInterval(timer);return;}
+ if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+ if(music){music=false;clearInterval(musicTimer);return;}
  music=true;audio.resume();
- const notes=[523,659,784,659,587,784,880,784,523,587,659,784,659,587,523,440];
+ const notes=[523,659,784,659,587,784,880,784];
  let i=0;
- timer=setInterval(()=>{
+ musicTimer=setInterval(()=>{
   if(!music)return;
   let o=audio.createOscillator(),g=audio.createGain();
   o.type="sine";o.frequency.value=notes[i++%notes.length];
-  g.gain.value=0.045;o.connect(g);g.connect(audio.destination);
+  g.gain.value=0.04;o.connect(g);g.connect(audio.destination);
   o.start();o.stop(audio.currentTime+0.25);
  },300);
 }
