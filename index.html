@@ -128,6 +128,8 @@ function loop(t){
  x=Math.max(3,Math.min(97,x+joyX*2*dt));
 y=Math.max(5,Math.min(95,y+joyY*2*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
+  dust.style.left=(x-5)+"%";
+dust.style.top=(y+3)+"%";
   bull.classList.toggle("running",
 Math.abs(joyX)+Math.abs(joyY)>0.1);
  bull.classList.toggle("running",
