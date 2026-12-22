@@ -202,8 +202,7 @@ function toggleMusic(){
   o.type="sine";o.frequency.value=notes[i++%notes.length];
   g.gain.value=0.04;o.connect(g);g.connect(audio.destination);
   o.start();o.stop(audio.currentTime+0.25);
- },300);
-}
+ },300);}
 </script>
 <div id="dust">💨</div>
 </body>
