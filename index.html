@@ -74,6 +74,23 @@ button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight
  filter:drop-shadow(0 0 25px red)
         drop-shadow(0 0 15px gold);
 }
+/* 3D JUMP EFFECT */
+#bull.jump {
+  animation: bullJump 0.5s ease;
+}
+
+@keyframes bullJump {
+  0% { transform:translate(-50%,-50%) scale(1); }
+  50% { transform:translate(-50%,-85%) scale(1.2); }
+  100% { transform:translate(-50%,-50%) scale(1); }
+}
+
+/* FIRE BOOST EFFECT */
+#bull.boost {
+  filter:drop-shadow(0 0 15px orange)
+         drop-shadow(0 0 25px red);
+  transform:translate(-50%,-50%) scale(1.3);
+}
 </style>
 </head>
 <body>
@@ -231,14 +248,17 @@ function toggleMusic(){
  },300);}
 let boostOn = false;
 
-function jumpBull(){
+function boostBull(){
  if(!playing)return;
- bull.classList.add("jump");
- setTimeout(()=>{
-  bull.classList.remove("jump");
- },500);
-}
 
+ boostOn=true;
+ bull.classList.add("boost");
+
+ setTimeout(()=>{
+  boostOn=false;
+  bull.classList.remove("boost");
+ },2000);
+}
 function boostBull(){
  if(!playing)return;
  boostOn=true;
