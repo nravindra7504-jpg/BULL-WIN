@@ -69,6 +69,8 @@ button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight
 
 <script>
 let score=0,x=50,y=50,playing=false;
+let level=1; 
+let totalCoins=100;
 let joyX=0,joyY=0,joyActive=false;
 let last=0,raf=0;
 let audio=null,music=false,musicTimer=null;
@@ -78,19 +80,25 @@ const joy=document.getElementById("joyArea");
 const stick=document.getElementById("stick");
 function startGame(){
  score=0;x=50;y=50;playing=true;last=0;
+  document.getElementById("message").innerText =
+level===1 ? "LEVEL 1: COLLECT 100 COINS" : "LEVEL 2: COLLECT 200 COINS
+ totalCoins = level===1 ? 100 : 200;
  document.getElementById("score").innerText="🪙 COINS: 0 / 100";
  document.getElementById("message").innerText="COLLECT THE COINS!";
  document.getElementById("start").style.display="none";
  game.style.display="block";joy.style.display="block";
  bull.style.left=x+"%";bull.style.top=y+"%";
  document.querySelectorAll(".coin").forEach(c=>c.remove());
- for(let i=0;i<100;i++){
+ let totalCoins = level===1 ? 100 : 200;
+
+for(let i=0;i<totalCoins;i++){
   let c=document.createElement("div");
-  c.className="coin";c.innerText="🪙";
+  c.className="coin";
+  c.innerText="🪙";
   c.style.left=(5+Math.random()*90)+"%";
   c.style.top=(5+Math.random()*90)+"%";
   game.appendChild(c);
- }
+}
  last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 
@@ -136,7 +144,7 @@ Math.abs(joyX)+Math.abs(joyY)>0.1);
 if(score>=0) playCoinSound();
 playCoinSound();
    document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
-   if(score>=100)win();
+   if(score>=200)win();
   }
  });
  if(playing)raf=requestAnimationFrame(loop);
@@ -146,7 +154,8 @@ document.getElementById("game").style.background =
 "radial-gradient(circle, #ffd700, #ff7a00, #24532b)";
  playing=false;cancelAnimationFrame(raf);stopStick();
  document.getElementById("message").innerText="🏆 LEVEL 1 WIN! 🏆";
- document.getElementById("start").innerText="PLAY AGAIN";
+ document.getElementById("start").innerText="PLAY LEVEL 2";
+level=2;
  document.getElementById("start").style.display="inline-block";
  joy.style.display="none";
 }
