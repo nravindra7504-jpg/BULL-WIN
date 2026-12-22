@@ -68,6 +68,9 @@ button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight
 </div>
 
 <script>
+window.onerror=function(message,source,line){
+ alert("ERROR: "+message+" LINE: "+line);
+};
 let score=0,x=50,y=50,playing=false;
 let level=1; 
 let totalCoins=100;
