@@ -52,6 +52,28 @@ button{padding:12px 20px;background:gold;border:0;border-radius:12px;font-weight
 #bull.running {
   animation:bullRun 0.25s infinite;
 }
+/* 3D GAME BACKGROUND */
+#game {
+ background:linear-gradient(180deg,#39c7ff,#167c35,#064d20);
+ perspective:800px;
+}
+
+/* BULL GLOW */
+#bull {
+ filter:drop-shadow(0 0 12px gold);
+}
+
+/* JUMP EFFECT */
+#bull.jump {
+ transform:translate(-50%,-50%) scale(1.4);
+ filter:drop-shadow(0 0 25px orange);
+}
+
+/* BOOST EFFECT */
+#bull.boost {
+ filter:drop-shadow(0 0 25px red)
+        drop-shadow(0 0 15px gold);
+}
 </style>
 </head>
 <body>
