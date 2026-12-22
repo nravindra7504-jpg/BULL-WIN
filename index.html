@@ -115,7 +115,9 @@ joy.addEventListener("pointerdown",e=>{
 });
 joy.addEventListener("pointermove",e=>{
  if(joyActive)moveStick(e);
-});
+last=0;
+cancelAnimationFrame(raf);
+raf=requestAnimationFrame(loop);});
 function moveStick(e){
  let r=joy.getBoundingClientRect();
  let dx=e.clientX-(r.left+r.width/2);
@@ -163,6 +165,7 @@ document.getElementById("game").style.background =
  document.getElementById("message").innerText="🏆 LEVEL 1 WIN! LEVEL 2 UNLOCKED! 🏆";
  document.getElementById("start").innerText="PLAY LEVEL 2";
 level=2;
+totalCoins=200;
  document.getElementById("start").style.display="inline-block";
  joy.style.display="none";
 }
