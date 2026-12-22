@@ -229,6 +229,24 @@ function toggleMusic(){
   g.gain.value=0.04;o.connect(g);g.connect(audio.destination);
   o.start();o.stop(audio.currentTime+0.25);
  },300);}
+let boostOn = false;
+
+function jumpBull(){
+ if(!playing)return;
+ bull.classList.add("jump");
+ setTimeout(()=>{
+  bull.classList.remove("jump");
+ },500);
+}
+
+function boostBull(){
+ if(!playing)return;
+ boostOn=true;
+ setTimeout(()=>{
+  boostOn=false;
+ },1500);
+}
+<script>
 </script>
 <div id="dust">💨</div>
 </body>
