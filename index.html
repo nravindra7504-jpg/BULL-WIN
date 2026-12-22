@@ -78,15 +78,22 @@ const game=document.getElementById("game");
 const bull=document.getElementById("bull");
 const joy=document.getElementById("joyArea");
 const stick=document.getElementById("stick");
+
 function startGame(){
  score=0;x=50;y=50;playing=true;last=0;
-  document.getElementById("message").innerText =
-level===1 ? "LEVEL 1: COLLECT 100 COINS" : "LEVEL 2: COLLECT 200 COINS
+
  totalCoins = level===1 ? 100 : 200;
- document.getElementById("score").innerText="🪙 COINS: 0 / 100";
- document.getElementById("message").innerText="COLLECT THE COINS!";
+
+ document.getElementById("message").innerText =
+ level===1 ? "LEVEL 1: COLLECT 100 COINS" : "LEVEL 2: COLLECT 200 COINS";
+
+ document.getElementById("score").innerText =
+ "🪙 COINS: 0 / " + totalCoins;
+
  document.getElementById("start").style.display="none";
- game.style.display="block";joy.style.display="block";
+ game.style.display="block";
+ joy.style.display="block";
+  
  bull.style.left=x+"%";bull.style.top=y+"%";
  document.querySelectorAll(".coin").forEach(c=>c.remove());
  let totalCoins = level===1 ? 100 : 200;
@@ -144,7 +151,7 @@ Math.abs(joyX)+Math.abs(joyY)>0.1);
 if(score>=0) playCoinSound();
 playCoinSound();
    document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
-   if(score>=200)win();
+   if(score>=total coins)win();
   }
  });
  if(playing)raf=requestAnimationFrame(loop);
@@ -153,7 +160,7 @@ function win(){
 document.getElementById("game").style.background =
 "radial-gradient(circle, #ffd700, #ff7a00, #24532b)";
  playing=false;cancelAnimationFrame(raf);stopStick();
- document.getElementById("message").innerText="🏆 LEVEL 1 WIN! 🏆";
+ document.getElementById("message").innerText="🏆 LEVEL 1 WIN! LEVEL 2 UNLOCKED! 🏆";
  document.getElementById("start").innerText="PLAY LEVEL 2";
 level=2;
  document.getElementById("start").style.display="inline-block";
