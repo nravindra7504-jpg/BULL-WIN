@@ -96,7 +96,6 @@ function startGame(){
   
  bull.style.left=x+"%";bull.style.top=y+"%";
  document.querySelectorAll(".coin").forEach(c=>c.remove());
- let totalCoins = level===1 ? 100 : 200;
 
 for(let i=0;i<totalCoins;i++){
   let c=document.createElement("div");
@@ -115,9 +114,7 @@ joy.addEventListener("pointerdown",e=>{
 });
 joy.addEventListener("pointermove",e=>{
  if(joyActive)moveStick(e);
-last=0;
-cancelAnimationFrame(raf);
-raf=requestAnimationFrame(loop);});
+});
 function moveStick(e){
  let r=joy.getBoundingClientRect();
  let dx=e.clientX-(r.left+r.width/2);
@@ -150,10 +147,12 @@ Math.abs(joyX)+Math.abs(joyY)>0.1);
  document.querySelectorAll(".coin").forEach(c=>{
   if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
    c.remove();score++;
-if(score>=0) playCoinSound();
 playCoinSound();
-   document.getElementById("score").innerText="🪙 COINS: "+score+" / 100";
-   if(score>=total coins)win();
+
+document.getElementById("score").innerText =
+"🪙 COINS: " + score + " / " + totalCoins;
+
+if(score >= totalCoins) win();
   }
  });
  if(playing)raf=requestAnimationFrame(loop);
