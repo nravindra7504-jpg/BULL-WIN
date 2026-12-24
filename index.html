@@ -227,12 +227,12 @@ y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
 const dust=document.getElementById("dust");
 const dust = document.getElementById("dust");
-
-dust.style.left = (x-15)+"%";
-dust.style.top = (y+2)+"%";
-
+let angle = Math.atan2(joyY, joyX);
+let backX = x - Math.cos(angle) * 8;
+let backY = y - Math.sin(angle) * 8;
+dust.style.left = backX + "%";
+dust.style.top = backY + "%";
 let moving = Math.abs(joyX)+Math.abs(joyY)>0.1;
-
 dust.style.opacity = moving ? "1" : "0";
 dust.style.animation = moving ? "dustMove 0.4s infinite" : "none";
 dust.style.left=(x-15)+"%";
