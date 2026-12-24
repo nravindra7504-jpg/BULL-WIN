@@ -228,8 +228,8 @@ y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
 const dust=document.getElementById("dust");
 const dust = document.getElementById("dust");
 
-dust.style.left = (x-8)+"%";
-dust.style.top = y+"%";
+dust.style.left = (x-12)+"%";
+dust.style.top = (y+2)+"%";
 
 let moving = Math.abs(joyX)+Math.abs(joyY)>0.1;
 
