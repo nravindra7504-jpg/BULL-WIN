@@ -193,6 +193,13 @@ let dt=last?Math.min((t-last)/16.67,2):1;
  x=Math.max(3,Math.min(97,x+joyX*(boostOn?4:2)*dt));
 y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
+const dust=document.getElementById("dust");
+
+dust.style.left=(x-8)+"%";
+dust.style.top=y+"%";
+
+dust.style.opacity =
+(Math.abs(joyX)+Math.abs(joyY)>0.1) ? "1" : "0";
  bull.classList.toggle("running",
 Math.abs(joyX)+Math.abs(joyY)>0.1);
  const bx=bull.offsetLeft,by=bull.offsetTop;
