@@ -257,17 +257,44 @@ if(score >= totalCoins) win();
  if(playing)raf=requestAnimationFrame(loop);
 }
 function win(){
-document.getElementById("game").style.background =
-"radial-gradient(circle, #ffd700, #ff7a00, #24532b)";
- playing=false;cancelAnimationFrame(raf);stopStick();
- document.getElementById("message").innerText="🏆 LEVEL 1 WIN! LEVEL 2 UNLOCKED! 🏆";
- document.getElementById("start").innerText="PLAY LEVEL 2";
-level=2;
-totalCoins=200;
+
+ playing=false;
+ cancelAnimationFrame(raf);
+ stopStick();
+
+ if(level===1){
+
+  document.getElementById("game").style.background =
+  "radial-gradient(circle, #ffd700, #ff7a00, #24532b)";
+
+  document.getElementById("message").innerText =
+  "🏆 LEVEL 1 WIN! LEVEL 2 UNLOCKED! 🏆";
+
+  level=2;
+  totalCoins=200;
+  score=0;
+
+  document.getElementById("score").innerText =
+  "🪙 COINS: 0 / 200";
+
+  document.getElementById("start").innerText =
+  "PLAY LEVEL 2";
+
+ }else if(level===2){
+
+  document.getElementById("game").style.background =
+  "linear-gradient(#35106b,#ff4500,#ffd700)";
+
+  document.getElementById("message").innerText =
+  "🏆 BULL WIN! LEVEL 2 COMPLETE! 🏆";
+
+  document.getElementById("start").innerText =
+  "GAME COMPLETED!";
+ }
+
  document.getElementById("start").style.display="inline-block";
  joy.style.display="none";
 }
-
 function playCoinSound(){
  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
