@@ -229,7 +229,6 @@ let dt=last?Math.min((t-last)/16.67,2):1;
 y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
  bull.style.left=x+"%";bull.style.top=y+"%";
 const dust=document.getElementById("dust");
-const dust = document.getElementById("dust");
 let angle = Math.atan2(joyY, joyX);
 let backX = x - Math.cos(angle) * 8;
 let backY = y - Math.sin(angle) * 8;
@@ -238,11 +237,7 @@ dust.style.top = backY + "%";
 let moving = Math.abs(joyX)+Math.abs(joyY)>0.1;
 dust.style.opacity = moving ? "1" : "0";
 dust.style.animation = moving ? "dustMove 0.4s infinite" : "none";
-dust.style.left=(x-15)+"%";
-dust.style.top=(y+2)+"%";
 
-dust.style.opacity =
-(Math.abs(joyX)+Math.abs(joyY)>0.1) ? "1" : "0";
  bull.classList.toggle("running",
 Math.abs(joyX)+Math.abs(joyY)>0.1);
  const bx=bull.offsetLeft,by=bull.offsetTop;
@@ -344,13 +339,6 @@ function boostBull(){
   boostOn=false;
   bull.classList.remove("boost");
  },2000);
-}
-function boostBull(){
- if(!playing)return;
- boostOn=true;
- setTimeout(()=>{
-  boostOn=false;
- },1500);
 }
 </script>
 <div id="dust">💨</div>
