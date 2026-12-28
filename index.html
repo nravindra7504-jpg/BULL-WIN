@@ -222,37 +222,46 @@ const dust = document.getElementById("dust");
   function loop(t){
  if(!playing)return;
 
-let dt=last?Math.min((t-last)/16.67,2):1;
+ let dt=last?Math.min((t-last)/16.67,2):1;
  last=t;
- x=Math.max(3,Math.min(97,x+joyX*(boostOn?4:2)*dt));
-y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
- bull.style.left=x+"%";bull.style.top=y+"%";
-const dust=document.getElementById("dust");
-let angle = Math.atan2(joyY, joyX);
-let backX = x - Math.cos(angle) * 8;
-let backY = y - Math.sin(angle) * 8;
-dust.style.left = backX + "%";
-dust.style.top = backY + "%";
-let moving = Math.abs(joyX)+Math.abs(joyY)>0.1;
-dust.style.opacity = moving ? "1" : "0";
-dust.style.animation = moving ? "dustMove 0.4s infinite" : "none";
 
- bull.classList.toggle("running",
-Math.abs(joyX)+Math.abs(joyY)>0.1);
- const bx=bull.offsetLeft,by=bull.offsetTop;
+ x=Math.max(3,Math.min(97,x+joyX*(boostOn?4:2)*dt));
+ y=Math.max(5,Math.min(95,y+joyY*(boostOn?4:2)*dt));
+
+ bull.style.left=x+"%";
+ bull.style.top=y+"%";
+
+ let moving=Math.abs(joyX)+Math.abs(joyY)>0.1;
+
+ if(moving){
+  let angle=Math.atan2(joyY,joyX);
+  dust.style.left=(x-Math.cos(angle)*8)+"%";
+  dust.style.top=(y-Math.sin(angle)*8)+"%";
+ }
+
+ dust.style.opacity=moving?"1":"0";
+ dust.style.animation=moving?"dustMove 0.4s infinite":"none";
+
+ bull.classList.toggle("running",moving);
+
+ const bx=bull.offsetLeft;
+ const by=bull.offsetTop;
+
  document.querySelectorAll(".coin").forEach(c=>{
   if(Math.hypot(bx-c.offsetLeft,by-c.offsetTop)<42){
-   c.remove();score++;
-playCoinSound();
+   c.remove();
+   score++;
+   playCoinSound();
 
-document.getElementById("score").innerText =
-"🪙 COINS: " + score + " / " + totalCoins;
+   document.getElementById("score").innerText=
+   "🪙 COINS: "+score+" / "+totalCoins;
 
-if(score >= totalCoins) win();
+   if(score>=totalCoins)win();
   }
  });
+
  if(playing)raf=requestAnimationFrame(loop);
-}
+  }
 function win(){
 
  playing=false;
